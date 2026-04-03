@@ -115,10 +115,16 @@ async function waitForDataChannelEvidence(page) {
 async function runSmoke(baseUrl) {
   const downloadsDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pairdrop-live-proof-'));
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
+  const hostResolverRules = process.env.PLAYWRIGHT_HOST_RESOLVER_RULES;
+  const launchArgs = [];
+  if (hostResolverRules) {
+    launchArgs.push(`--host-resolver-rules=${hostResolverRules}`);
+  }
   const browser = await chromium.launch({
     channel: executablePath ? undefined : 'chrome',
     executablePath,
-    headless: process.env.PLAYWRIGHT_HEADFUL === '1' ? false : true
+    headless: process.env.PLAYWRIGHT_HEADFUL === '1' ? false : true,
+    args: launchArgs
   });
 
   try {
@@ -177,7 +183,10 @@ async function runSmoke(baseUrl) {
     await waitForDataChannelEvidence(sender);
     await waitForDataChannelEvidence(receiver);
 
-    const senderHealth = await (await fetch(`${baseUrl}/healthz`)).json();
+    const senderHealth = await sender.evaluate(async () => {
+      const response = await fetch('/healthz');
+      return response.json();
+    });
     assert.equal(senderHealth.wsFallback, false);
 
     console.log(JSON.stringify({

@@ -19,13 +19,14 @@ Dieses Repo ist ein schlanker Proof-Fork von
 
 ## Aktueller Zustand
 
-- Das Repo ist lokal proof-tauglich vorbereitet.
+- Das Repo ist lokal proof-tauglich vorbereitet und der bounded Live-Proof ist
+  erfolgreich abgeschlossen.
 - Die App fuehrt einen sichtbaren Marker `PAIRDROP-LIVE-PROOF OK`.
 - `GET /healthz` liefert den aktuellen Proof-Zustand inklusive `wsFallback`.
 - `robots.txt`, HTML-`noindex` und `X-Robots-Tag` sind aktiv.
 - Der lokale QA-Pfad deckt Root-/Header-/WebSocket-Readiness sowie einen
   agent-only Browser-Smoke fuer Text- und kleinen Filetransfer ab.
-- Current steady state: local proof repo only; no live deployment, no retained
+- Current steady state: historical proof repo; no live deployment, no retained
   DNS, no retained runtime resources.
 
 ## Lokale Entwicklung
@@ -33,6 +34,15 @@ Dieses Repo ist ein schlanker Proof-Fork von
 ```powershell
 npm install
 npm test
+node tools/proof/browser-smoke.mjs
+```
+
+Fuer den privaten Host-Gegenbeweis ohne oeffentlichen DNS-Cutover kann
+derselbe Smoke mit einer expliziten Browser-Resolver-Regel laufen:
+
+```powershell
+$env:PAIRDROP_BASE_URL='http://pairdrop.dental-school.education'
+$env:PLAYWRIGHT_HOST_RESOLVER_RULES='MAP pairdrop.dental-school.education 78.46.190.23'
 node tools/proof/browser-smoke.mjs
 ```
 
@@ -59,18 +69,32 @@ node tools/proof/browser-smoke.mjs
 ## Proof-Status
 
 - Lokal:
-  - vorgesehen und repo-lokal automatisiert
+  - repo-lokal automatisiert und gruen
 - Privat auf Host:
-  - noch offen
+  - gruen
 - Oeffentlicher HTTPS-Proof:
-  - noch offen
+  - gruen
 - Cleanup:
-  - noch offen, da noch keine Host-Runtime erzeugt wurde
+  - gruen; kein retained DNS und keine retained Runtime
 
 ## Reale Evidence
 
 - Der bounded Zielpfad fuer den finalen Demo-Block ist:
   - `pairdrop.dental-school.education`
+- Gruener importierter Commit im Coolify-Deploy-Log:
+  - `df19c6208faec252c63f6ba1245d8e04912c4d91`
+- Erfolgreicher bounded Proof:
+  - privater HTTP-Gegenbeweis mit forced host
+  - kurzer Public-Proof auf `https://pairdrop.dental-school.education`
+  - agent-only Browser-Proof in zwei isolierten Kontexten
+  - Texttransfer gruen
+  - kleiner Filetransfer gruen
+  - Byte-Readback gruen
+  - Same-Ref-Redeploy gruen
+- Cleanup danach:
+  - `A pairdrop.dental-school.education` wieder entfernt
+  - Coolify-App wieder entfernt
+  - forced-host/IP danach negativ
 - Deploy-Vertrag lebt in `ops/deploy-contract.v1.yaml`.
 - Repo-lokaler Closeout:
   - `pwsh -NoProfile -ExecutionPolicy Bypass -File tools/repo/check-project-closeout.ps1`
