@@ -33,6 +33,25 @@ export default class PairDropServer {
         const __dirname = dirname(__filename);
 
         const publicPathAbs = path.join(__dirname, '../public');
+        app.use((req, res, next) => {
+            res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+            res.set('X-PairDrop-Live-Proof', conf.proof.marker);
+            next();
+        });
+
+        app.get('/healthz', (_req, res) => {
+            res.set('Cache-Control', 'no-store');
+            res.json({
+                status: 'ok',
+                marker: conf.proof.marker,
+                upstreamCommit: conf.proof.upstreamCommit,
+                version: conf.proof.version,
+                wsFallback: conf.wsFallback,
+                debugMode: conf.debugMode,
+                signalingServer: conf.signalingServer || false
+            });
+        });
+
         app.use(express.static(publicPathAbs));
 
         if (conf.debugMode && conf.rateLimit) {

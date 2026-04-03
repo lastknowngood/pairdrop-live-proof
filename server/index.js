@@ -33,6 +33,12 @@ process.on('unhandledRejection', (reason, promise) => {
 // Evaluate arguments for deployment with Docker and Node.js
 let conf = {};
 
+conf.proof = {
+    marker: 'PAIRDROP-LIVE-PROOF OK',
+    upstreamCommit: '31ec776fb304fd7ddf0eeffba41b1631f712887b',
+    version: process.env.npm_package_version || '1.11.2'
+};
+
 conf.debugMode = process.env.DEBUG_MODE === "true";
 
 conf.port = process.env.PORT || 3000;

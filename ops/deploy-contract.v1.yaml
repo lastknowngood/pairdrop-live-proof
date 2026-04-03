@@ -1,0 +1,54 @@
+contract_version: v1
+
+lifecycle:
+  mode: live
+
+project:
+  name: pairdrop-live-proof
+  owner: lastknowngood
+  repository_url: https://github.com/lastknowngood/pairdrop-live-proof
+
+target:
+  platform_class: coolify-single-host-v1
+  host_label: coolify-01
+  environment: production
+
+exposure:
+  mode: public
+  domains:
+    - pairdrop.dental-school.education
+
+coolify:
+  app_type: dockerfile
+  resource_name: pairdrop-live-proof
+  project_name: live-proof-tests
+
+build:
+  source_type: git
+  source_ref: proof/pairdrop-live-proof-private-20260403-r1
+  runtime_notes: Thin PairDrop proof fork with same-workstation browser transfer scope, Dockerfile deploy, in-process signaling, no database, no object storage, no TURN.
+
+state:
+  stateful: false
+  data_paths: []
+  storage_class: none
+
+dependencies:
+  database: none
+  cache: none
+  object_storage: none
+
+secrets:
+  source_of_truth: none
+  required_secret_names: []
+
+operations:
+  healthcheck: GET /healthz
+  rollback_hint: Redeploy the same proof ref or remove public DNS and delete the test-only app fail-closed if the public proof turns red.
+  backup_class: stateless
+
+notes:
+  - PairDrop upstream imported on exact commit 31ec776fb304fd7ddf0eeffba41b1631f712887b.
+  - Bounded claim only: same-workstation proof with two isolated browser contexts.
+  - No TURN, no cross-NAT internet claim, no retained runtime after cleanup.
+  - Current steady state is local proof repo only; no live deployment, no retained DNS, no retained runtime resources.
