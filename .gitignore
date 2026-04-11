@@ -9,3 +9,26 @@ ssl/
 playwright-report/
 test-results/
 artifacts/
+.env
+.env.*
+!.env.example
+.ssh/
+.hcloud/
+.config/hcloud/
+secrets/
+secret/
+keys/
+*.pem
+*.key
+*.ppk
+*.pfx
+*.p12
+*.token
+*.session
+chrome-profile/
+browser-profile/
+firefox-profile/
+.mozilla/
+User Data/
+Chrome/User Data/
+Edge/User Data/

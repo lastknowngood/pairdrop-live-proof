@@ -51,4 +51,5 @@ notes:
   - PairDrop upstream imported on exact commit 31ec776fb304fd7ddf0eeffba41b1631f712887b.
   - Bounded claim only: same-workstation proof with two isolated browser contexts.
   - No TURN, no cross-NAT internet claim, no retained runtime after cleanup.
-  - Current steady state is historical proof repo only; no live deployment, no retained DNS, no retained runtime resources.
+  - Private host proof and short public HTTPS proof completed, then cleaned up fail-closed.
+  - Current steady state is historical proof only; no live deployment, no retained DNS, no retained runtime resources.
