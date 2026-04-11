@@ -18,6 +18,8 @@ einen begrenzten Demo-Claim auf `coolify-01`.
 
 ## Aktueller Zustand
 
+Klarstellung: `lifecycle.mode: live` beschreibt hier die Proof-/Deploy-Contract-Klasse. Ob aus diesem Repo aktuell ein Dienst, DNS oder Host-Ressourcen retained sind, steht in den folgenden Bulletpoints und in den `notes` des Deploy-Contracts.
+
 - historischer Proof: erfolgreich
 - privater Host-Proof: erfolgreich
 - kurzer oeffentlicher HTTPS-Proof: erfolgreich
