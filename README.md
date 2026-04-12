@@ -1,5 +1,16 @@
 # pairdrop-live-proof
 
+## Kurzstatus
+
+| Feld | Stand |
+|---|---|
+| Contract-Klasse | `lifecycle.mode: live`, historischer begrenzter PairDrop-Browsertransfer-Proof |
+| Aktuelle Runtime | keine retained Runtime |
+| Aktuelles DNS | kein retained DNS fuer `pairdrop.dental-school.education` |
+| Retained Ressourcen | keine Host-Ressourcen, keine Runtime-Secrets |
+| Branch-/Source-Ref | Remote-`HEAD` und Deploy-Contract zeigen auf `proof/pairdrop-live-proof-private-20260403-r1`; der urspruengliche Runtime-Commit war `8bd30685c19545656f54fccb3967e8aa4035c806`, spaetere Commits sind Doku-/Repo-Hygiene |
+| Evidence-Locator | Host-Repo `docs/provisioning-log/2026-04.md`, Eintrag `2026-04-03: pairdrop-live-proof`, plus `docs/projects/index.md` |
+
 ## Charakter
 
 Dieses Repo ist ein schlanker Proof-Fork von `schlagmichdoch/PairDrop` fuer
@@ -16,6 +27,12 @@ einen begrenzten Demo-Claim auf `coolify-01`.
   - kein Cross-NAT-/Internet-Transfer
   - keine retained Runtime
 
+Upstream-Dateien wie `docker-compose.yml`, `docker-compose-coturn.yml`,
+`turnserver_example.conf` und `docs/host-your-own.md` bleiben als importierte
+PairDrop-Referenz im Fork. Sie sind **nicht** der kanonische Coolify-Proofpfad
+fuer diesen Repo-Claim; kanonisch sind `Dockerfile`, `ops/deploy-contract.v1.yaml`
+und die Host-Evidence.
+
 ## Aktueller Zustand
 
 Klarstellung: `lifecycle.mode: live` beschreibt hier die Proof-/Deploy-Contract-Klasse. Ob aus diesem Repo aktuell ein Dienst, DNS oder Host-Ressourcen retained sind, steht in den folgenden Bulletpoints und in den `notes` des Deploy-Contracts.
@@ -26,6 +43,11 @@ Klarstellung: `lifecycle.mode: live` beschreibt hier die Proof-/Deploy-Contract-
 - Cleanup: abgeschlossen
 - Current steady state: historical proof only; no live deployment, no retained
   DNS, no retained runtime resources.
+
+| Branch | Rolle |
+|---|---|
+| `proof/pairdrop-live-proof-private-20260403-r1` | Remote-`HEAD`, Deploy-Contract-Ref und historische Proof-Oberflaeche |
+| `main` | aelterer Upstream-/Proof-Snapshot; nicht die aktuelle Default-Oberflaeche |
 
 ## Lokale Entwicklung
 
